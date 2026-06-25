@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Who's That Pokémon? Or Are You a Scalper?</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Who's That Pokémon?<br><span class="sub">...Or Are You a Scalper?</span></h1>
+      <p class="tagline">
+        Make resellers earn it. For every <strong>$5</strong> of an order, the buyer must correctly
+        name a randomly-selected Pokémon silhouette before checkout. Real fans pass easily —
+        bots and bulk scalpers don't.
+      </p>
+    </header>
+
+    <main id="app">
+
+      <!-- SETUP SCREEN -->
+      <section id="setup-screen" class="card">
+        <h2>Set up the check</h2>
+
+        <label class="field">
+          Order amount ($)
+          <input type="number" id="order-amount" min="0" step="1" placeholder="e.g. 35" />
+        </label>
+
+        <div class="field">
+          <span>Generations included</span>
+          <div class="gen-grid" id="gen-grid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <div class="field row">
+          <label class="toggle-label">Spelling
+            <select id="spelling-mode">
+              <option value="forgiving" selected>Forgiving (typos OK)</option>
+              <option value="exact">Exact</option>
+            </select>
+          </label>
+          <label class="toggle-label">Pass threshold
+            <select id="pass-threshold">
+              <option value="1">100% correct</option>
+              <option value="0.8" selected>80% correct</option>
+              <option value="0.6">60% correct</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="start-btn" class="primary-btn">Start Verification</button>
+        <p class="hint" id="rounds-hint">Enter an order amount to see how many Pokémon to guess.</p>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section id="quiz-screen" class="card hidden">
+        <div class="quiz-top">
+          <span id="progress-label">Question 1 / 1</span>
+          <span id="score-label">Score: 0</span>
+        </div>
+
+        <div class="silhouette-frame">
+          <img id="pokemon-img" src="" alt="Who's that Pokémon?" />
+        </div>
+
+        <form id="guess-form" autocomplete="off">
+          <input type="text" id="guess-input" placeholder="Who's that Pokémon?" autofocus />
+          <div class="btn-row">
+            <button type="submit" class="primary-btn">Submit</button>
+            <button type="button" id="idk-btn" class="secondary-btn">I don't know!</button>
+          </div>
+        </form>
+
+        <p id="feedback" class="feedback"></p>
+      </section>
+
+      <!-- RESULT SCREEN -->
+      <section id="result-screen" class="card hidden">
+        <h2 id="result-heading"></h2>
+        <p id="result-detail"></p>
+        <div id="result-list" class="result-list"></div>
+        <button id="restart-btn" class="primary-btn">Run Another Check</button>
+      </section>
+
+    </main>
+
+    <aside class="stats-panel">
+      <h3>Stats</h3>
+      <dl>
+        <dt>Current streak</dt><dd id="stat-current">0</dd>
+        <dt>Best streak</dt><dd id="stat-best">0</dd>
+        <dt>Checks run</dt><dd id="stat-checks">0</dd>
+        <dt>Checks passed</dt><dd id="stat-passed">0</dd>
+        <dt>Correct guesses</dt><dd id="stat-correct">0</dd>
+        <dt>Total guesses</dt><dd id="stat-total">0</dd>
+      </dl>
+      <button id="reset-stats-btn" class="link-btn">Reset stats</button>
+    </aside>
+
+    <footer>
+      <p>Sprites &amp; names via <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>. Pokémon and Pokémon character names are trademarks of Nintendo. This is an unofficial fan tool.</p>
+    </footer>
+  </div>
+
+  <script src="names.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
